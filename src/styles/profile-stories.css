@@ -1460,7 +1460,8 @@ html.cp-present .siteFooter { display: none; }
 .cpDeck[data-filter="retainers"] > :not([data-cat="retainers"]),
 .cpDeck[data-filter="branding"] > :not([data-cat="branding"]),
 .cpDeck[data-filter="tvc"] > :not([data-cat="tvc"]),
-.cpDeck[data-filter="photography"] > :not([data-cat="photography"]) {
+.cpDeck[data-filter="photography"] > :not([data-cat="photography"]),
+.cpDeck[data-filter="web"] > :not([data-cat="web"]) {
 	display: none !important;
 }
 
