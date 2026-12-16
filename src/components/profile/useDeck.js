@@ -53,9 +53,9 @@ export default function useDeck( root, enabled, filter = 'all' ) {
 		if ( ! enabled || ! el ) {
 			return undefined;
 		}
-		// A category filter narrows the deck to that chapter's slides.
+		// A category filter narrows the deck to that chapter's slides and the closing one.
 		const slides = [ ...el.querySelectorAll( ':scope > section, :scope > header' ) ]
-			.filter( ( s ) => filter === 'all' || s.dataset.cat === filter );
+			.filter( ( s ) => filter === 'all' || s.dataset.cat === filter || s.classList.contains( 'cpClosing' ) );
 		const n = slides.length;
 		const label = ( k ) => slides[ k ]?.dataset.slide || 'Cover';
 		let i = 0;

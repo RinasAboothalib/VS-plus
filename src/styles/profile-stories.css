@@ -1456,12 +1456,12 @@ html.cp-present .siteFooter { display: none; }
    Category filter: only the chosen chapter's slides show.
    ========================================================================== */
 
-.cpDeck[data-filter="digital"] > :not([data-cat="digital"]),
-.cpDeck[data-filter="retainers"] > :not([data-cat="retainers"]),
-.cpDeck[data-filter="branding"] > :not([data-cat="branding"]),
-.cpDeck[data-filter="tvc"] > :not([data-cat="tvc"]),
-.cpDeck[data-filter="photography"] > :not([data-cat="photography"]),
-.cpDeck[data-filter="web"] > :not([data-cat="web"]) {
+.cpDeck[data-filter="digital"] > :not([data-cat="digital"]):not(.cpClosing),
+.cpDeck[data-filter="retainers"] > :not([data-cat="retainers"]):not(.cpClosing),
+.cpDeck[data-filter="branding"] > :not([data-cat="branding"]):not(.cpClosing),
+.cpDeck[data-filter="tvc"] > :not([data-cat="tvc"]):not(.cpClosing),
+.cpDeck[data-filter="photography"] > :not([data-cat="photography"]):not(.cpClosing),
+.cpDeck[data-filter="web"] > :not([data-cat="web"]):not(.cpClosing) {
 	display: none !important;
 }
 
