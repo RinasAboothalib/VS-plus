@@ -141,7 +141,8 @@ export default function useDeck( root, enabled, filter = 'all' ) {
 				return;
 			}
 			const s = slides[ i ];
-			const canScroll = s.scrollHeight > s.clientHeight + 2 &&
+			// A cover's big words bleed off its edges on purpose: nothing to scroll to.
+			const canScroll = ! s.classList.contains( 'cpCover' ) && s.scrollHeight > s.clientHeight + 2 &&
 				( e.deltaY > 0 ? s.scrollTop + s.clientHeight < s.scrollHeight - 2 : s.scrollTop > 2 );
 			if ( canScroll ) {
 				// A slide taller than the screen scrolls inside itself first. Done
