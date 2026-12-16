@@ -879,7 +879,8 @@
 	.cpStudy_part p { font-size: 1rem; }
 }
 
-/* Phones: the chapter tagline clears the category bar. */
+/* Phones: show the chapter tagline too, clear of the category bar. */
 @media (max-width: 900px) {
 	.cpDeck .cpDolly_cardOver { padding-bottom: 10rem !important; }
+	.cpDeck .cpDolly_kicker { display: block !important; }
 }
