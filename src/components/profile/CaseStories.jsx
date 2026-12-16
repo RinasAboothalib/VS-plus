@@ -19,7 +19,8 @@ import { gsap, reduced, canHover, pad, slugify } from '../../lib/motion.js';
  * of the site does; reduced motion gets the static layout.
  */
 
-export const storyImg = ( name ) => `/assets/profile/${ name.replace( /\*$/, '' ) }.webp`;
+// A story picture by name, or any image by its full path.
+export const storyImg = ( name ) => name.startsWith( '/' ) ? name : `/assets/profile/${ name.replace( /\*$/, '' ) }.webp`;
 export const isCut = ( name ) => name.endsWith( '*' );
 export const storyId = ( s ) => `story-${ slugify( s.word ) }-${ slugify( s.title ).slice( 0, 24 ) }`;
 
@@ -82,6 +83,9 @@ function storyKpis( s ) {
  * Cut-outs only as a last resort; they don't crop well.
  */
 function storyPics( s ) {
+	if ( s.web ) {
+		return s.imgs; // the site on a desktop and a phone
+	}
 	const own = s.imgs.filter( ( n ) => ! isCut( n ) ).map( storyImg );
 	const more = ( s.spreads || [] ).flatMap( ( p ) => ( GALLERIES[ p ]?.media || [] ).filter( ( m ) => ! m.video ).map( ( m ) => m.src ) );
 	const cuts = s.imgs.filter( isCut ).map( storyImg );
@@ -110,7 +114,7 @@ export function Story( { s, n, total, flip, label, cat } ) {
 	};
 
 	return (
-		<section className={ `cpSlide cpStory${ flip ? ' cpStory--flip' : '' }${ brand ? ' cpStory--brand' : '' }` } id={ storyId( s ) }
+		<section className={ `cpSlide cpStory${ flip ? ' cpStory--flip' : '' }${ brand ? ' cpStory--brand' : '' }${ s.web ? ' cpStory--web' : '' }` } id={ storyId( s ) }
 			data-slide={ label } data-cat={ cat } style={ { '--accent': s.accent, '--bg': s.bg, '--ink': s.ink, '--word': s.wordColor } }
 			aria-labelledby={ `${ storyId( s ) }-t` }>
 			{ brand ? (
@@ -156,7 +160,7 @@ export function Story( { s, n, total, flip, label, cat } ) {
 					<ul className="pillList cpStory_tags">{ s.tags.map( ( t ) => <li key={ t }>{ t }</li> ) }</ul>
 					{ kpis.length > 0 && (
 						<div className="cpKpi">
-							<p className="tbLabel cpKpi_head">The Results</p>
+							<p className="tbLabel cpKpi_head">{ s.kpiHead || 'The Results' }</p>
 							<dl className="cpKpi_row">
 								{ kpis.map( ( [ v, l ] ) => {
 									const m = /^([+-]?[\d.,]+)([%+KMk]{0,2})$/.exec( v );

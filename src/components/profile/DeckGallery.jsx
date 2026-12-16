@@ -336,7 +336,7 @@ export default function DeckGallery( { page, bg, ink, caption, label, cat } ) {
 			<header className="cpGal_head">
 				<p className="cpGal_title">{ caption }</p>
 				<p className="cpGal_count">
-					{ HINT[ g.layout ] ? HINT[ g.layout ]( count ) : g.layout === 'laptop' ? 'Film' : g.layout === 'phones' ? `${ count } reels` : count > 1 ? `${ count } photographs` : 'Feature' }
+					{ HINT[ g.layout ] ? HINT[ g.layout ]( count ) : g.layout === 'laptop' ? 'Film' : g.layout === 'phones' ? `${ count } reels` : count > 1 ? `${ count } ${ g.noun || 'photographs' }` : 'Feature' }
 					{ ! HINT[ g.layout ] && <span> · Click to view</span> }
 				</p>
 			</header>

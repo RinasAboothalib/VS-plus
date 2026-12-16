@@ -8,8 +8,10 @@ import ChapterReel from '../components/profile/ChapterReel.jsx';
 import { Story, useStoryMotion, storyImg, isCut } from '../components/profile/CaseStories.jsx';
 import { DeckHello, DeckClosing, DeckHud } from '../components/profile/DeckSlides.jsx';
 import BrandCover, { coverFor } from '../components/profile/BrandCover.jsx';
+import WebStudy from '../components/profile/WebStudy.jsx';
 import DeckGallery from '../components/profile/DeckGallery.jsx';
 import useDeck, { presentMode } from '../components/profile/useDeck.js';
+import WEB from '../data/profileWeb.js';
 import STORIES from '../data/profileStories.js';
 
 /*
@@ -28,12 +30,12 @@ import STORIES from '../data/profileStories.js';
  */
 
 
-/* Every case study joined with its story from the profile, in deck order. */
-const ALL = data.caseStudies.map( ( c ) => {
+/* Every case study joined with its story from the profile, in deck order, then the websites. */
+const ALL = [ ...data.caseStudies.map( ( c ) => {
 	const st = STORIES.find( ( x ) => c[ 3 ].startsWith( x.match ) );
 	const [ type, year, client, title, line, tags, metric, label ] = c;
 	return st ? { ...st, type, year, client, title, line, tags, metric, label } : null;
-} ).filter( Boolean );
+} ).filter( Boolean ), ...WEB ];
 
 /* A chapter fly-through's pieces: a framed picture per campaign, and logos. */
 const dollyCards = ( items ) => items
@@ -41,7 +43,7 @@ const dollyCards = ( items ) => items
 	.filter( Boolean ).slice( 0, 3 ).map( storyImg );
 const dollyMarks = ( items ) => items.map( ( s ) => media[ s.title ]?.mark || media[ s.title ]?.tile ).filter( Boolean ).slice( 0, 2 );
 
-/* The deck's five chapters, with their dividers and reels. */
+/* The deck's six chapters, with their dividers and reels. */
 const CHAPTERS = [
 	{
 		id: 'digital', short: 'Case Studies', no: 1, kind: 'Digital Case Study', label: 'Digital Case Studies',
@@ -66,7 +68,8 @@ const CHAPTERS = [
 		figure: 'DJI_0078-HDR.webp', reel: '/assets/projects/heritance.mp4', kicker: 'Frames that sell the experience.',
 		// The portfolio spreads come before Sapphire Dragon.
 		lead: [ [ 57, 'Hospitality, interior & architecture' ], [ 58, 'High jewellery' ], [ 59, 'Fashion & accessories' ], [ 60, 'Food photography' ] ]
-	}
+	},
+	{ id: 'web', short: 'Web', no: 6, kind: 'Web Project', label: 'Web Projects', kicker: 'Designed, built and live.' }
 ];
 
 const PHOTO_BG = '#f4f2ee';
@@ -76,7 +79,7 @@ export default function CorporateProfile() {
 	usePage( {
 		page: 'profile',
 		title: 'Corporate Profile 2026 — Visual Studios Plus',
-		description: 'The Visual Studios Plus 2026 corporate profile as one presentation: a premier Colombo content creation and curation agency — digital case studies, retainers, branding, TVC and commercial photography for leading local and global brands.',
+		description: 'The Visual Studios Plus 2026 corporate profile as one presentation: a premier Colombo content creation and curation agency — digital case studies, retainers, branding, TVC, commercial photography and websites for leading local and global brands.',
 		cta: {
 			title: 'Want this profile as a proposal for your brand?',
 			text: 'Commission a dedicated production, a branding system, or an always-on social retainer.',
@@ -127,6 +130,7 @@ export default function CorporateProfile() {
 									<Fragment key={ s.title }>
 										{ coverFor( s ) && <BrandCover s={ s } cat={ ch.id } /> }
 										<Story s={ s } n={ n } total={ ALL.length } flip={ n % 2 === 0 } label={ s.word } cat={ ch.id } />
+										{ s.web && <WebStudy s={ s } cat={ ch.id } /> }
 										{ s.spreads.map( ( page, k ) => (
 											<DeckGallery key={ page } page={ page } bg={ s.bg } ink={ s.ink } label={ `${ s.word } — gallery` } cat={ ch.id }
 												caption={ `${ s.title }${ s.spreads.length > 1 ? ` · ${ k + 1 }/${ s.spreads.length }` : '' }` } />

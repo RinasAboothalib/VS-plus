@@ -838,3 +838,43 @@
 @media (max-width: 900px) {
 	.cpGal_flowRow { height: auto; overflow: visible; }
 }
+
+/* ---------- Web projects ---------- */
+
+/* The site as it ships: the desktop page whole, a phone standing on its corner. */
+.cpDeck .cpStory--web .cpStory_mosaic { position: relative; display: block; height: auto; padding: 0 5% 9% 0; }
+.cpStory--web .cpStory_pic:first-child { aspect-ratio: 8 / 5; border-radius: 10px; }
+.cpStory--web .cpStory_pic:last-child {
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	width: 21%;
+	aspect-ratio: 402 / 874;
+	border: 5px solid #26262b;
+	border-radius: 20px;
+	box-shadow: 0 30px 50px -20px rgba(0, 0, 0, 0.8);
+}
+
+@media (min-width: 901px) {
+	.cpDeck .cpCover--web .cpCover_cut { left: 37%; width: 46vw; max-width: none; height: auto; max-height: 58vh; aspect-ratio: 8 / 5; border-radius: 10px; }
+}
+@media (max-width: 900px) {
+	.cpDeck .cpCover--web .cpCover_cut { width: 100%; max-width: none; height: auto; aspect-ratio: 8 / 5; margin: 0 0 4vw; border-radius: 8px; }
+	.cpDeck .cpStory--web .cpStory_mosaic { max-height: none; }
+	.cpStory--web .cpStory_pic:last-child { border-width: 3px; border-radius: 12px; }
+}
+
+/* The written case study: three columns on stone. */
+.cpDeck .cpStudy { display: grid; align-items: center; padding: 8rem var(--gutter) 7rem; background: var(--tb-stone); color: var(--tb-ink); }
+.cpStudy_inner { width: 100%; max-width: var(--maxw); margin: 0 auto; }
+.cpStudy_title { margin: 0; font-family: var(--tb-serif); font-size: min(clamp(2.6rem, 5.6vw, 5.5rem), 11vh); font-weight: 400; line-height: 1; letter-spacing: -0.03em; }
+.cpStudy_row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 3.5vw, 4rem); margin-top: min(3rem, 5vh); padding-top: min(2rem, 3.5vh); border-top: 1px solid rgba(10, 10, 13, 0.25); }
+.cpStudy_part p { margin: min(1.1rem, 2vh) 0 0; font-family: var(--font-display); font-size: min(1.1rem, 2.4vh); font-weight: 400; line-height: 1.5; color: #33332f; }
+.cpStudy_link { display: inline-flex; align-items: center; min-height: 2.75rem; margin-top: min(2.4rem, 4vh); padding: 0 1.3rem; border: 1px solid currentColor; border-radius: 999px; font-family: var(--font-display); font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; gap: 0.5em; transition: background 0.25s, color 0.25s; }
+.cpStudy_link:hover { background: var(--tb-ink); color: #fff; }
+
+@media (max-width: 900px) {
+	.cpDeck .cpStudy { padding-top: 6.5rem; }
+	.cpStudy_row { grid-template-columns: 1fr; gap: 1.6rem; }
+	.cpStudy_part p { font-size: 1rem; }
+}

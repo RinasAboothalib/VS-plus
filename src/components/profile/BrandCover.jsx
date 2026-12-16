@@ -8,15 +8,15 @@ import { storyImg } from './CaseStories.jsx';
  * standing between them, the logo and the campaign copy at the right.
  * Static by design: no entrance or scroll motion. Data: profileCovers.js.
  */
-export const coverFor = ( s ) => COVERS[ s.word ];
+export const coverFor = ( s ) => s.cover || COVERS[ s.word ];
 
 export default function BrandCover( { s, cat } ) {
 	const c = coverFor( s );
 	const logo = media[ s.title ]?.mark;
 	// emblem: a brand mark (an image path) stands in for the product.
-	const pic = c.emblem || storyImg( c.cut || c.photo );
+	const pic = c.emblem || storyImg( c.cut || c.photo || s.imgs[ 0 ] );
 	return (
-		<section className={ `cpSlide cpCover${ c.photo ? ' cpCover--photo' : '' }${ c.emblem ? ' cpCover--mark' : '' }` } data-slide={ `${ s.word } — cover` } data-cat={ cat }
+		<section className={ `cpSlide cpCover${ c.photo ? ' cpCover--photo' : '' }${ s.web ? ' cpCover--photo cpCover--web' : '' }${ c.emblem ? ' cpCover--mark' : '' }` } data-slide={ `${ s.word } — cover` } data-cat={ cat }
 			style={ { '--cv-bg': c.bg, '--cv-ink': c.ink, '--n1': c.top.length, '--n2': c.bottom.length } } aria-label={ `${ s.client }: ${ s.title }` }>
 			{ c.top && <p className="cpCover_word cpCover_word--top" aria-hidden="true">{ c.top }</p> }
 			<p className="cpCover_word cpCover_word--bottom" aria-hidden="true">{ c.bottom }</p>
