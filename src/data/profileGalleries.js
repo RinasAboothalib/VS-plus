@@ -9,6 +9,7 @@
  *   media  — { src, w, h, full?, video?, url?, linkLabel? } in reading order;
  *            `url` links a reel to where it was posted (or, where the exact
  *            post can't be found, to the account, named by `linkLabel`)
+ *   noun   — what the pictures are called in the count (default: photographs)
  *   text   — the page's copy, set beside a laptop / under phones
  *   video  — the film a laptop plays (a file)
  *   yt     — or its YouTube id (played muted in the laptop, with sound in the viewer)
@@ -1068,6 +1069,60 @@ export default {
 				"w": 2000,
 				"h": 1335
 			}
+		]
+	},
+	"web-maldives": {
+		"layout": "grid",
+		"noun": "screens",
+		"media": [
+			{ "src": "/assets/profile/web/maldives-desk.webp", "w": 1800, "h": 1125 },
+			{ "src": "/assets/profile/web/maldives-1.webp", "w": 1800, "h": 1125 },
+			{ "src": "/assets/profile/web/maldives-2.webp", "w": 1800, "h": 1125 },
+			{ "src": "/assets/profile/web/maldives-3.webp", "w": 1800, "h": 1125 },
+			{ "src": "/assets/profile/web/maldives-4.webp", "w": 1800, "h": 1125 }
+		]
+	},
+	"web-highrise": {
+		"layout": "grid",
+		"noun": "screens",
+		"media": [
+			{ "src": "/assets/profile/web/highrise-desk.webp", "w": 1800, "h": 1125 },
+			{ "src": "/assets/profile/web/highrise-1.webp", "w": 1800, "h": 1125 },
+			{ "src": "/assets/profile/web/highrise-2.webp", "w": 1800, "h": 1125 },
+			{ "src": "/assets/profile/web/highrise-3.webp", "w": 1800, "h": 1125 }
+		]
+	},
+	"web-bigman": {
+		"layout": "grid",
+		"noun": "screens",
+		"media": [
+			{ "src": "/assets/profile/web/bigman-desk.webp", "w": 1800, "h": 1125 },
+			{ "src": "/assets/profile/web/bigman-1.webp", "w": 1800, "h": 1125 },
+			{ "src": "/assets/profile/web/bigman-2.webp", "w": 1800, "h": 1125 },
+			{ "src": "/assets/profile/web/bigman-3.webp", "w": 1800, "h": 1125 },
+			{ "src": "/assets/profile/web/bigman-4.webp", "w": 1800, "h": 1125 }
+		]
+	},
+	"web-tizam": {
+		"layout": "grid",
+		"noun": "screens",
+		"media": [
+			{ "src": "/assets/profile/web/tizam-desk.webp", "w": 1800, "h": 1125 },
+			{ "src": "/assets/profile/web/tizam-1.webp", "w": 1800, "h": 1125 },
+			{ "src": "/assets/profile/web/tizam-2.webp", "w": 1800, "h": 1125 },
+			{ "src": "/assets/profile/web/tizam-3.webp", "w": 1800, "h": 1125 },
+			{ "src": "/assets/profile/web/tizam-4.webp", "w": 1800, "h": 1125 }
+		]
+	},
+	"web-cargoworld": {
+		"layout": "grid",
+		"noun": "screens",
+		"media": [
+			{ "src": "/assets/profile/web/cargoworld-desk.webp", "w": 1800, "h": 1125 },
+			{ "src": "/assets/profile/web/cargoworld-1.webp", "w": 1800, "h": 1125 },
+			{ "src": "/assets/profile/web/cargoworld-2.webp", "w": 1800, "h": 1125 },
+			{ "src": "/assets/profile/web/cargoworld-3.webp", "w": 1800, "h": 1125 },
+			{ "src": "/assets/profile/web/cargoworld-4.webp", "w": 1800, "h": 1125 }
 		]
 	}
 };

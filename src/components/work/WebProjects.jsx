@@ -7,7 +7,7 @@ import { gsap, reduced, canHover } from '../../lib/motion.js';
  * **double stars** is picked out in highlight yellow; figures come from each live site.
  */
 // Keep projects in display order; add new projects at the top.
-const PROJECTS = [
+export const PROJECTS = [
 	{
 		id: 'swarna', name: 'Swarna & Sons', kind: 'Heritage e-commerce website', place: 'Kandy & Colombo, Sri Lanka',
 		url: 'https://swarnaandsons.vercel.app/', logo: { bg: '#11100f', fit: 'mark' },
