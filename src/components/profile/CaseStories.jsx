@@ -159,7 +159,7 @@ export function Story( { s, n, total, flip, label, cat } ) {
 							<p className="tbLabel cpKpi_head">The Results</p>
 							<dl className="cpKpi_row">
 								{ kpis.map( ( [ v, l ] ) => {
-									const m = /^([+-]?[d.,]+)(.*)$/.exec( v );
+									const m = /^([+-]?[\d.,]+)([%+KMk]{0,2})$/.exec( v );
 									return (
 										<div key={ l } className={ `cpKpi_item${ m ? '' : ' is-word' }` }>
 											<dt className="cpKpi_val">{ m ? <>{ m[ 1 ] }{ m[ 2 ] && <sup>{ m[ 2 ].trim() }</sup> }</> : v }</dt>
