@@ -878,3 +878,8 @@
 	.cpStudy_row { grid-template-columns: 1fr; gap: 1.6rem; }
 	.cpStudy_part p { font-size: 1rem; }
 }
+
+/* Phones: the chapter tagline clears the category bar. */
+@media (max-width: 900px) {
+	.cpDeck .cpDolly_cardOver { padding-bottom: 10rem !important; }
+}
